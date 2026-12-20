@@ -1,0 +1,8 @@
+{
+  "name": "migration-demo-app",
+  "version": "1.0.0",
+  "description": "Sample application for on-premises to AWS migration demo",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
