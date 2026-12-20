@@ -1,0 +1,27 @@
+# "Before" state: application and database on a single server.
+# Simple to run, but a single point of failure with manual scaling.
+services:
+  app:
+    build: ../app
+    ports:
+      - "3000:3000"
+    environment:
+      ENVIRONMENT: onprem
+      APP_VERSION: "1.0.0"
+      DATABASE_URL: postgres://app:changeme@db:5432/appdb
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: changeme
+      POSTGRES_DB: appdb
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  db-data:
